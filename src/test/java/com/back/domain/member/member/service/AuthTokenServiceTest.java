@@ -63,14 +63,10 @@ public class AuthTokenServiceTest {
 
         System.out.println("jwt : " + jwt);
 
-        Map<String, Object> parsePayload = (Map<String, Object>) Jwts
-                .parser()
-                .verifyWith(secretKey)
-                .build()
-                .parse(jwt)
-                .getPayload();
+        assertThat(Ut.jwt.isValid(secret, jwt)).isTrue();
 
-        assertThat(parsePayload).containsAllEntriesOf(claims);
+        Map<String, Object> parsedPayload = Ut.jwt.payload(secret, jwt);
+        assertThat(parsedPayload).containsAllEntriesOf(claims);
     }
 
     @Test
@@ -87,6 +83,10 @@ public class AuthTokenServiceTest {
         assertThat(jwt).isNotBlank();
 
         System.out.println("jwt : " + jwt);
+
+        assertThat(Ut.jwt.isValid(secret, jwt)).isTrue();
+        Map<String, Object> parsedPayload = Ut.jwt.payload(secret, jwt);
+        assertThat(parsedPayload).containsAllEntriesOf(claims);
     }
 
     @Test
