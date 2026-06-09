@@ -71,7 +71,7 @@ public class Rq {
         return member;
     }
 
-    private String getCookieValue(String name, String defaultValue) {
+    public  String getCookieValue(String name, String defaultValue) {
         return Optional
                 .ofNullable(req.getCookies())
                 .flatMap(
@@ -84,7 +84,17 @@ public class Rq {
                 .orElse(defaultValue);
     }
 
-    private String getHeader(String name, String defaultValue) {
+    public void setHeader(String name, String value) {
+        if (value == null) value = "";
+
+        if (value.isBlank()) {
+            req.removeAttribute(name);
+        } else {
+            resp.setHeader(name, value);
+        }
+    }
+
+    public String getHeader(String name, String defaultValue) {
         return Optional
                 .ofNullable(req.getHeader(name))
                 .filter(headerValue -> !headerValue.isBlank())
